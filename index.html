@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shelproduction</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(#020617, #040726, #001021);
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    a { color: #0ea5e9; text-decoration: none; }
+    .fade-up { opacity: 0; transform: translateY(30px); animation: fadeUp 0.8s forwards; }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    .container { max-width: 1200px; margin: auto; padding: 20px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo-box {
+      width: 50px; height: 50px;
+      background: linear-gradient(135deg, #0ea5e9, #062a6c);
+      border-radius: 12px;
+      display: flex; justify-content: center; align-items: center;
+      font-weight: bold;
+      animation: fadeUp 1s;
+    }
+    .hero { display: flex; flex-wrap: wrap; gap: 40px; padding: 60px 0; align-items: center; }
+    .hero-text { flex: 1; }
+    .hero-text h1 { font-size: 40px; font-weight: 800; animation: fadeUp 1s; }
+    .hero-img img {
+      width: 100%; max-width: 500px;
+      border-radius: 16px;
+      border: 1px solid #1e293b;
+      box-shadow: 0 0 20px #00000077;
+      animation: fadeUp 1s;
+    }
+    h2 { font-size: 28px; margin-top: 40px; }
+    .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 20px; margin-top: 20px; }
+    .service-box {
+      padding: 20px;
+      background: rgba(0,0,0,0.2);
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      transition: transform .3s;
+    }
+    .service-box:hover { transform: translateY(-6px); }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .card {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .3s;
+    }
+    .card:hover { transform: scale(1.03); }
+    .card img { width: 100%; height: 170px; object-fit: cover; }
+    .modal-bg {
+      position: fixed; inset: 0; background: #000a; display: none;
+      justify-content: center; align-items: center;
+    }
+    .modal {
+      background: #071029;
+      border: 1px solid #1e293b;
+      padding: 20px;
+      border-radius: 16px;
+      max-width: 500px;
+      animation: fadeUp .5s;
+    }
+    .cta { margin-top: 60px; padding: 30px; border-radius: 18px; background: rgba(0,20,40,0.5); border: 1px solid #1e293b; }
+    footer { text-align: center; padding: 50px 0; }
+    .contact-btn { padding: 14px 26px; background: linear-gradient(90deg,#0ea5e9,#214a8b); border-radius: 30px; color: white; font-weight: bold; }
+    pre { background:#0a0f24; padding:20px; border-radius:12px; white-space:pre-wrap; color:#93c5fd; }
+    @media(max-width:600px){ .hero-text h1{font-size:28px;} }
+    section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+</style>
+</head>
+<body>
+
+<div class="modal-bg" id="modal-bg"><div class="modal" id="modal"><img id="modal-img" src="" style="width:100%;border-radius:10px;"><br><br><button onclick="closeModal()" class="contact-btn">Закрыть</button></div></div>
+
+<div class="container nav fade-up">
+  <div class="logo"><div class="logo-box">SP</div><div><b>Shelproduction</b><br><span style="font-size:12px;color:#64748b;">Games • Software • Tools</span></div></div>
+  <div style="display:flex; gap:20px;">
+    <a href="" class="contact-btn">О нас</a>
+    <a href="" class="contact-btn">Сервис</a>
+    <a href="#code" class="contact-btn">Наш код</a>
+  </div>
+</div>
+
+<div class="container hero">
+  <div class="hero-text fade-up">
+    <h1>Shelproduction — создаём игры и программы</h1>
+  </div>
+  <div class="hero-img fade-up"><img src="https://elements-resized.envatousercontent.com/elements-video-cover-images/4f20f86b-63c1-4d7b-93ee-409a0f0546b9/video_preview/video_preview_0000.jpg?w=500&cf_fit=cover&q=85&format=auto&s=61d57de8e15cdf6456250667d4a0e5a9ea29cc01e4e9608f2940365cb4aa7ee3"></div>
+</div>
+
+<div class="container fade-up" id="services">
+  <h2>Чем занимаемся</h2>
+  <div class="services">
+    <div class="service-box fade-up"><h3>Игры на Unity</h3><p>Создание 2D/3D проектов.</p></div>
+    <div class="service-box fade-up"><h3>Утилиты и ПО</h3><p>Desktop & Web инструменты.</p></div>
+    <div class="service-box fade-up"><h3>Код и библиотеки</h3><p>SDK, модули, плагины.</p></div>
+  </div>
+</div>
+z
+<div class="container fade-up" id="portfolio">
+  <h2>Портфолио</h2>
+  <div class="portfolio-grid">
+    <div class="card" onclick="openModal('https://w0.peakpx.com/wallpaper/554/216/HD-wallpaper-unity3d-unity-engine.jpg')"><img src="https://w0.peakpx.com/wallpaper/554/216/HD-wallpaper-unity3d-unity-engine.jpg"></div>
+    <div class="card" onclick="openModal('https://talent500.com/blog/wp-content/uploads/sites/42/2022/07/BlogBanners_CSharp.png')"><img src="https://talent500.com/blog/wp-content/uploads/sites/42/2022/07/BlogBanners_CSharp.png"></div>
+    <div class="card" onclick="openModal('https://static.vecteezy.com/system/resources/previews/022/776/491/large_2x/computer-program-code-on-a-black-background-close-up-high-quality-free-photo.jpg')"><img src="https://static.vecteezy.com/system/resources/previews/022/776/491/large_2x/computer-program-code-on-a-black-background-close-up-high-quality-free-photo.jpg"></div>
+    <div class="card" onclick="openModal('https://i.pinimg.com/1200x/08/a3/89/08a389651fcd5b612980640b1223632d.jpg')"><img src="https://i.pinimg.com/1200x/08/a3/89/08a389651fcd5b612980640b1223632d.jpg"></div>
+  </div>
+</div>
+
+<div class="container fade-up cta"><h3>Хотите сотрудничать? Пишите нам!</h3><a class="contact-btn" href="https://t.me/avilonce">Telegram</a></div>
+
+<div class="container fade-up" id="code"><h2>C# scripts</script></h2><pre>using System;
+
+class yournamefile
+{
+    static void Main()
+    {
+        Console.WriteLine("Shelproduction imagine");
+    }
+}
+</pre></div>
+
+<footer><a class="contact-btn" href="https://t.me/avilonce">https://t.me/avilonce</a></footer>
+
+<script>
+function openModal(src){document.getElementById('modal-img').src=src;document.getElementById('modal-bg').style.display='flex';}
+function closeModal(){document.getElementById('modal-bg').style.display='none';}
+</script>
+
+</body>
+</html>
